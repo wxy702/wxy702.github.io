@@ -1,0 +1,331 @@
+<!-- 这是HTML基础结构，所有网页的骨架 -->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>我的专属网页</title>
+    <style>
+        body {
+            background-color: #e3f2fd;
+            padding: 50px;
+            font-family: 微软雅黑, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #2196f3;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .profile {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .profile img {
+            width: 200px;
+            border-radius: 50%;
+            border: 5px solid #fff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .section {
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .section h2 {
+            color: #2196f3;
+            border-bottom: 2px solid #e3f2fd;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        .game-link {
+            display: inline-block;
+            background: #2196f3;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin: 5px;
+            transition: background 0.3s;
+        }
+        .game-link:hover {
+            background: #1976d2;
+        }
+        .game-container {
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        .game-container h3 {
+            color: #2196f3;
+            margin-bottom: 20px;
+        }
+        .game-container input {
+            padding: 10px;
+            font-size: 16px;
+            width: 100px;
+            margin-right: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .game-container button {
+            background: #2196f3;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .game-container button:hover {
+            background: #1976d2;
+        }
+        .game-result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            background: #f5f5f5;
+            min-height: 40px;
+            font-size: 16px;
+        }
+        /* 评论区样式 */
+        #comments-section {
+            margin-top: 30px;
+        }
+        #comment-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            resize: vertical;
+            min-height: 80px;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        #comment-name {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-right: 10px;
+            width: 200px;
+            font-size: 16px;
+        }
+        #submit-comment {
+            background: #2196f3;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        #submit-comment:hover {
+            background: #1976d2;
+        }
+        .comment {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .comment-author {
+            font-weight: bold;
+            color: #2196f3;
+            margin-bottom: 5px;
+        }
+        .comment-time {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 10px;
+        }
+        .comment-content {
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <h1>哈喽！这是我做的第一个网页 🎉</h1>
+
+    <div class="profile">
+        <img src="我的照片.jpg" alt="个人照片">
+        <p>这是我用Python之余，自己做的专属网页～</p >
+        <p>日期：2026年2月</p >
+    </div>
+
+    <div class="section">
+        <h2>我的Python小游戏 🎮</h2>
+        <p>点击下面的链接下载源码，或者直接玩网页版游戏：</p >
+        <a href=" " class="game-link">🎲 猜数字小游戏（源码）</a >
+        <a href="猜拳.py" class="game-link">✊ 石头剪刀布（源码）</a >
+
+        <!-- 石头剪刀布游戏 -->
+        <div class="game-container">
+            <h3>✊ 石头剪刀布 对战 💻</h3>
+            <div style="font-size: 18px; margin-bottom: 20px;">
+                <span>玩家得分：<span id="rps-player-score">0</span></span>
+                <span style="margin: 0 20px;">VS</span>
+                <span>电脑得分：<span id="rps-computer-score">0</span></span>
+            </div>
+            <div style="margin-bottom: 20px;">
+                <button onclick="rpsPlay(1)">✊ 石头</button>
+                <button onclick="rpsPlay(2)">✌️ 剪刀</button>
+                <button onclick="rpsPlay(3)">🖐️ 布</button>
+            </div>
+            <div id="rps-result" class="game-result"></div>
+        </div>
+
+        <!-- 猜数字游戏 -->
+        <div class="game-container">
+            <h3>🎲 猜数字小游戏</h3>
+            <p>我已经生成了一个1-100之间的随机数，快来猜猜看！</p >
+            <input type="number" id="guess-input" min="1" max="100" placeholder="输入你的猜测">
+            <button onclick="makeGuess()">提交</button>
+            <div id="guess-result" class="game-result"></div>
+            <div style="margin-top: 10px;">
+                <button onclick="resetGuessGame()">重新开始</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>关于我 👋</h2>
+        <p>我是一个编程爱好者，正在学习Python和网页制作。</p >
+        <p>除了写代码，我还喜欢玩游戏、看电影和听音乐。</p >
+        <p>这个网页是我零基础做出来的，是不是很厉害？😜</p >
+    </div>
+
+    <!-- 新增评论区 -->
+    <div class="section">
+        <h2>访客留言板 💬</h2>
+        <div id="comments-section">
+            <input type="text" id="comment-name" placeholder="你的名字">
+            <textarea id="comment-input" placeholder="写下你的留言..."></textarea>
+            <button id="submit-comment" onclick="submitComment()">提交留言</button>
+            <div id="comments-list"></div>
+        </div>
+    </div>
+
+    <script>
+        // 石头剪刀布游戏逻辑
+        let rpsPlayerScore = 0;
+        let rpsComputerScore = 0;
+        const rpsChoices = ["石头", "剪刀", "布"];
+
+        function rpsPlay(playerChoice) {
+            const computerChoice = Math.floor(Math.random() * 3) + 1;
+            const resultDiv = document.getElementById('rps-result');
+
+            if (playerChoice === computerChoice) {
+                resultDiv.innerHTML = `你出了${rpsChoices[playerChoice-1]}，电脑也出了${rpsChoices[computerChoice-1]}，平局！`;
+                resultDiv.style.background = '#fff3cd';
+            } else if (
+                (playerChoice === 1 && computerChoice === 2) ||
+                (playerChoice === 2 && computerChoice === 3) ||
+                (playerChoice === 3 && computerChoice === 1)
+            ) {
+                rpsPlayerScore++;
+                document.getElementById('rps-player-score').textContent = rpsPlayerScore;
+                resultDiv.innerHTML = `你出了${rpsChoices[playerChoice-1]}，电脑出了${rpsChoices[computerChoice-1]}，你赢了！`;
+                resultDiv.style.background = '#d4edda';
+            } else {
+                rpsComputerScore++;
+                document.getElementById('rps-computer-score').textContent = rpsComputerScore;
+                resultDiv.innerHTML = `你出了${rpsChoices[playerChoice-1]}，电脑出了${rpsChoices[computerChoice-1]}，电脑赢了！`;
+                resultDiv.style.background = '#f8d7da';
+            }
+
+            if (rpsPlayerScore === 2) {
+                resultDiv.innerHTML += '<br><strong>🎉 恭喜你！总比分获胜！</strong>';
+                rpsResetGame();
+            } else if (rpsComputerScore === 2) {
+                resultDiv.innerHTML += '<br><strong>💻 电脑获得最终胜利！</strong>';
+                rpsResetGame();
+            }
+        }
+
+        function rpsResetGame() {
+            setTimeout(() => {
+                rpsPlayerScore = 0;
+                rpsComputerScore = 0;
+                document.getElementById('rps-player-score').textContent = '0';
+                document.getElementById('rps-computer-score').textContent = '0';
+                document.getElementById('rps-result').innerHTML = '新的一局开始！';
+                document.getElementById('rps-result').style.background = '#f5f5f5';
+            }, 3000);
+        }
+
+        // 猜数字游戏逻辑
+        let secretNumber = Math.floor(Math.random() * 100) + 1;
+        let guessCount = 0;
+
+        function makeGuess() {
+            const guess = parseInt(document.getElementById('guess-input').value);
+            const resultDiv = document.getElementById('guess-result');
+
+            if (isNaN(guess) || guess < 1 || guess > 100) {
+                resultDiv.innerHTML = '请输入1-100之间的有效数字！';
+                resultDiv.style.background = '#f8d7da';
+                return;
+            }
+
+            guessCount++;
+
+            if (guess === secretNumber) {
+                resultDiv.innerHTML = `🎉 恭喜你！猜中了！用了${guessCount}次尝试。`;
+                resultDiv.style.background = '#d4edda';
+            } else if (guess < secretNumber) {
+                resultDiv.innerHTML = '📈 太小了，再猜大一点！';
+                resultDiv.style.background = '#fff3cd';
+            } else {
+                resultDiv.innerHTML = '📉 太大了，再猜小一点！';
+                resultDiv.style.background = '#fff3cd';
+            }
+        }
+
+        function resetGuessGame() {
+            secretNumber = Math.floor(Math.random() * 100) + 1;
+            guessCount = 0;
+            document.getElementById('guess-input').value = '';
+            document.getElementById('guess-result').innerHTML = '新的游戏开始，我已经生成了一个1-100之间的随机数！';
+            document.getElementById('guess-result').style.background = '#f5f5f5';
+        }
+
+        // 评论区逻辑
+        function submitComment() {
+            const name = document.getElementById('comment-name').value.trim();
+            const content = document.getElementById('comment-input').value.trim();
+
+            if (!name || !content) {
+                alert('请填写你的名字和留言内容！');
+                return;
+            }
+
+            const now = new Date();
+            const time = now.toLocaleString();
+
+            const commentHTML = `
+                <div class="comment">
+                    <div class="comment-author">${name}</div>
+                    <div class="comment-time">${time}</div>
+                    <div class="comment-content">${content}</div>
+                </div>
+            `;
+
+            document.getElementById('comments-list').innerHTML += commentHTML;
+
+            // 清空输入框
+            document.getElementById('comment-name').value = '';
+            document.getElementById('comment-input').value = '';
+        }
+    </script>
+
+</body>
+</html>
